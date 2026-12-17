@@ -1,4 +1,4 @@
-FROM linuxserver/chrome:159.0.8154.58-1-ls144
+FROM linuxserver/chrome:159.0.8154.107-1-ls145
 
 # Chrome runs on Xwayland instead of as a Wayland client. The Selkies 2.3.0 compositor doesn't keep a
 # Wayland client's popups on the screen (selkies-project/selkies#721): submenus opened off-screen and
@@ -14,7 +14,7 @@ RUN grep -q -- '--ozone-platform=wayland' /usr/bin/wrapped-chrome \
 # Railway's 61 MiB /dev/shm can't hold a 4K screen's buffers (black page, 2 GB too).
 ENV MAX_RES=3840x2160 RESOLUTION_LOCK_BELOW_MIB=always
 
-# The Selkies 2.3 base (ls144) has no nginx: Selkies serves the desktop itself, asking for
+# The Selkies 2.3 base (ls144+) has no nginx: Selkies serves the desktop itself, asking for
 # CUSTOM_USER / PASSWORD (basic auth) on everything but its own GET /api/health, the template's
 # healthcheck path. It listens on loopback :3002 here, behind railway-proxy on Railway's port, which
 # relays it untouched and keeps answering the old /healthcheck path that services deployed from
