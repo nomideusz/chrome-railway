@@ -1,4 +1,4 @@
-FROM linuxserver/chrome:159.0.8154.107-1-ls145
+FROM linuxserver/chrome:159.0.8154.112-1-ls146
 
 # Chrome runs on Xwayland instead of as a Wayland client. The Selkies 2.3.0 compositor doesn't keep a
 # Wayland client's popups on the screen (selkies-project/selkies#721): submenus opened off-screen and
